@@ -1,0 +1,6 @@
+# The three runs of the mesh study, on nodes of 128 cores.
+# metal_volume_change_um3: change of the volume of metal printed by the solver, from the first to the last time step.
+case,cell_um,cells,cores,nodes,wall_time_h,node_hours,core_hours,time_steps,metal_volume_change_um3,metal_volume_change_percent
+wide_5um,5,3600000,128,1,17.34,17.3,2220,108516,-156,-0.00010
+wide_3.33um,3.333,12150000,512,4,23.30,93.2,11930,115427,-72,-0.00005
+wide_2.5um,2.5,28800000,1024,8,36.02,288.2,36885,122367,-102,-0.00007

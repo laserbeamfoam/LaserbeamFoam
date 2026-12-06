@@ -365,20 +365,37 @@ Mesh convergence has not been demonstrated:
   high) and gave 137.5 µm and 61.2 µm. The sequence 6.25, 5, 3.33 µm is not
   monotonic, so a grid convergence index with three meshes was not
   calculated.
-- A run with 2.5 µm cells at 1.2 m/s lost metal through the top of the box
-  and was stopped. The mound of metal that forms at the start of the track
-  grows as the mesh is refined (its top is at about 270 and 290 µm on the
-  5 and 3.33 µm meshes, with the top of the box at 380 µm), so a finer mesh
-  also needs a larger box.
+- A run with 2.5 µm cells at 1.2 m/s in the box of `v1200_5um` lost metal
+  through the top of the box and was stopped. The mound of metal that forms
+  at the start of the track grows as the mesh is refined (its top is at
+  about 270 and 290 µm on the 5 and 3.33 µm meshes, with the top of the box
+  at 380 µm), so a finer mesh also needs a larger box.
 
 The numbers of the 3.33 µm mesh are therefore the best estimate available,
 not a mesh-independent result.
 
-> **Note on finer meshes.** Finer meshes could be run in the future to
-> settle the mesh dependence. They are not run for now because our budget
-> of computing hours is limited: the cost grows quickly with the mesh (see
-> the table of node-hours below), and the 2.5 µm run above alone is of the
-> order of 100 node-hours.
+### Mesh study in a larger box
+
+The 1.2 m/s track was then run on three meshes, 5, 3.33 and 2.5 µm, in a
+box of 500 × 500 × 1800 µm. It is described in
+[meshStudy/README.md](meshStudy/README.md), with the measurement window,
+the checks made on the runs and their cost.
+
+| Cell (µm) | Cells | Width (µm) | Depth (µm) | Node-hours |
+|-----------|-------|------------|------------|------------|
+| 5    | 3 600 000  | 137.5 ± 3.2 | 60.0 ± 0.0 | 17  |
+| 3.33 | 12 150 000 | 133.4 ± 2.5 | 63.3 ± 0.0 | 93  |
+| 2.5  | 28 800 000 | 130.7 ± 1.8 | 64.9 ± 1.4 | 288 |
+
+Both quantities move towards the experiment (122 and 65 µm) at each
+refinement and by less at the second one: the width changes by −3.0 % and
+then −2.0 %, and the depth by +5.6 % and then +2.5 %. The results still
+depend on the mesh at 2.5 µm, and no value is extrapolated to zero cell
+size. The 5 and 3.33 µm meshes give the same depth and a width within 1 µm
+in this box and in that of `v1200_5um` and `v1200_3.33um`.
+
+This study is at 1.2 m/s only. The validation case (1.0 m/s) has not been
+run on a 2.5 µm mesh.
 
 ---
 
