@@ -348,7 +348,6 @@ void laserHeatSource::seedRayCloud
                 rayCoords[i],
                 seedCellI,
                 mesh,
-                100,    // maxLocalSearch
                 false   // debug
             );
 
