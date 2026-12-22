@@ -95,8 +95,12 @@ void laserHeatSource::seedRayCloud
     // on one side or the other depending on the decomposition
     const vector s = d ^ t;
 
-    // Safe perturbation in the ray direction and both transverse directions
-    const vector perturbation = eps*(d + t + s);
+    // Safe perturbation in the ray direction and both transverse directions.
+    // The transverse components are not equal: otherwise, on a Cartesian mesh,
+    // a seed on a diagonal of a cell, such as a cell centre, would stay on it.
+    // Its ray would then travel exactly along the faces of the tetrahedra used
+    // by the particle tracking, which can cycle between two of them for ever
+    const vector perturbation = eps*(d + t + 0.62*s);
     Info<< "    Perturbation vector for ray seed points = " << perturbation
         << endl;
 
