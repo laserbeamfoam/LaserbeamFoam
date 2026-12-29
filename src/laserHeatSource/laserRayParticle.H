@@ -334,6 +334,28 @@ public:
         //  to continue to hitProcessorPatch/hitWallPatch etc.
         bool hitPatch(Cloud<laserRayParticle>& cloud, trackingData& td);
 
+        //- Hit a symmetryPlane patch - reflect the ray
+        void hitSymmetryPlanePatch
+        (
+            Cloud<laserRayParticle>& cloud,
+            trackingData& td
+        );
+
+        //- Hit a symmetry patch - reflect the ray
+        void hitSymmetryPatch
+        (
+            Cloud<laserRayParticle>& cloud,
+            trackingData& td
+        );
+
+        //- Transform the particle properties according to the given
+        //  transformation tensor
+        virtual void transformProperties(const tensor& T);
+
+        //- Transform the particle properties according to the given
+        //  separation vector
+        virtual void transformProperties(const vector& separation);
+
         //- Hit a processor patch - transfer to the neighbour processor
         void hitProcessorPatch
         (

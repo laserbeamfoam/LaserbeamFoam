@@ -19,6 +19,7 @@ License
 
 #include "laserRayParticle.H"
 #include "constants.H"
+#include "transform.H"
 #include "IOstreams.H"
 
 // * * * * * * * * * * * * * * Static Data Members * * * * * * * * * * * * * //
@@ -469,6 +470,39 @@ bool Foam::laserRayParticle::hitPatch
 }
 
 
+void Foam::laserRayParticle::hitSymmetryPlanePatch
+(
+    Cloud<laserRayParticle>& cloud,
+    trackingData& td
+)
+{
+    hitSymmetryPatch(cloud, td);
+}
+
+
+void Foam::laserRayParticle::hitSymmetryPatch
+(
+    Cloud<laserRayParticle>& cloud,
+    trackingData& td
+)
+{
+    const vector nf = normal();
+
+    // Reflect the ray direction about the symmetry face
+    transformProperties(I - 2.0*nf*nf);
+
+    // Ensure a grazing/parallel ray is tracked back into the domain
+    const scalar dn = direction_ & nf;
+    if (dn > -tiltAngle)
+    {
+        direction_ -= (dn + tiltAngle)*nf;
+        direction_ /= mag(direction_) + VSMALL;
+    }
+
+    recordPathPoint(td);
+}
+
+
 void Foam::laserRayParticle::hitProcessorPatch
 (
     Cloud<laserRayParticle>& cloud,
@@ -663,6 +697,23 @@ Foam::scalar Foam::laserRayParticle::computeFresnelAbsorptivity
     scalar absorptivity = 1.0 - R;
 
     return Foam::max(Foam::min(absorptivity, scalar(1.0)), scalar(0.0));
+}
+
+
+void Foam::laserRayParticle::transformProperties(const tensor& T)
+{
+    particle::transformProperties(T);
+
+    direction_ = transform(T, direction_);
+    direction_ /= mag(direction_) + VSMALL;
+}
+
+
+void Foam::laserRayParticle::transformProperties(const vector& separation)
+{
+    particle::transformProperties(separation);
+
+    // A translation does not change the ray direction
 }
 
 
